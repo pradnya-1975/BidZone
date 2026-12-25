@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BidZone | Home</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(circle at 10% 15%, rgba(91, 165, 225, 0.25), transparent 25%),
+        radial-gradient(circle at 90% 45%, rgba(91, 165, 225, 0.22), transparent 28%),
+        radial-gradient(circle at 15% 85%, rgba(91, 165, 225, 0.20), transparent 25%),
+        linear-gradient(135deg, #d5eaff, #a8d2f3, #d5eaff);
+    color: #183b62;
+}
+
+/* Navbar */
+
+.navbar {
+    background: #123c69;
+    color: white;
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #72baff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #8ec5ff;
+}
+
+.nav-btn {
+    padding: 9px 20px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background: white;
+    color: #123c69;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 350px;
+    padding: 60px 8%;
+    background: linear-gradient(120deg, #123c69, #2879c7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 18px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #8ec5ff;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e1edfa;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    background: white;
+    color: #174d86;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero-btn:hover {
+    background: #dcecff;
+}
+
+.hero-icon {
+    font-size: 145px;
+    margin-right: 50px;
+}
+
+/* General Sections */
+
+.section {
+    padding: 40px 6%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 12px;
+    color: #123c69;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #526e8c;
+    margin-bottom: 28px;
+}
+
+/* Shop by Category */
+
+#categories {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    margin: 20px 3%;
+    padding: 50px 6%;
+    border-radius: 18px;
+}
+
+/* Decorative waves */
+
+#categories::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    left: -70px;
+    width: 380px;
+    height: 180px;
+    background: linear-gradient(135deg, #145b9c, #398bd0);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    z-index: -1;
+    opacity: 0.35;
+}
+
+#categories::after {
+    content: "";
+    position: absolute;
+    bottom: -120px;
+    right: -70px;
+    width: 420px;
+    height: 210px;
+    background: linear-gradient(135deg, #3c8fd0, #145b9c);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+    z-index: -1;
+    opacity: 0.35;
+}
+
+#categories .section-title {
+    font-size: 30px;
+    position: relative;
+}
+
+#categories .section-subtitle {
+    position: relative;
+}
+
+/* Decorative gavel and dots */
+
+.category-decoration {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 75px;
+    opacity: 0.25;
+    transform: rotate(-25deg);
+    pointer-events: none;
+}
+
+.category-dots {
+    position: absolute;
+    left: 30px;
+    bottom: 35px;
+    color: white;
+    font-size: 25px;
+    letter-spacing: 8px;
+    line-height: 1.2;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* Category Cards */
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #d5e7f8;
+    border-radius: 12px;
+    padding: 20px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(18,60,105,0.12);
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    border-color: #2876c7;
+    background: #eaf3fc;
+    box-shadow: 0 8px 20px rgba(18,60,105,0.18);
+}
+
+.category-image {
+    width: 100%;
+    height: 150px;
+    margin-bottom: 15px;
+}
+
+.category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.category-card h3 {
+    font-size: 17px;
+    color: #183b62;
+}
+
+/* How It Works */
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.step-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    border: 1px solid #e0e9f4;
+    box-shadow: 0 5px 15px rgba(18,60,105,0.08);
+}
+
+.step-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
+    margin-bottom: 10px;
+}
+
+.step-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Footer */
+
+footer {
+    background: #123c69;
+    color: white;
+    padding: 35px 6%;
+    margin-top: 40px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+footer h3 {
+    margin-bottom: 12px;
+}
+
+footer p,
+footer a {
+    color: #d5e6f8;
+    font-size: 13px;
+    line-height: 1.9;
+    text-decoration: none;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #416487;
+    padding-top: 18px;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media(max-width: 900px) {
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-icon {
+        margin-right: 0;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    #categories {
+        padding: 40px 5%;
+        margin: 15px 3%;
+    }
+
+    .category-decoration {
+        font-size: 45px;
+        right: 15px;
+    }
+
+    .category-container,
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+
+<nav class="navbar">
+
+    <div class="logo">Bid<span>Zone</span></div>
+
+    <div class="nav-links">
+        <a href="home.html" class="active">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+        <a href="auction-results.html">Auction Results</a>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+    </div>
+
+</nav>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Online Auctions for <span>Unique Deals</span></h1>
+
+        <p>
+            Discover amazing electronic products, place your bids
+            and win your favourite gadgets at the best prices.
+        </p>
+
+        <button class="hero-btn" onclick="location.href='products.html'">
+            Explore Products →
+        </button>
+
+    </div>
+
+    <div class="hero-icon">🔨</div>
+
+</section>
+
+<!-- Categories -->
+
+<section class="section" id="categories">
+
+    <div class="category-decoration">🔨</div>
+    <div class="category-dots">•••••<br>•••••<br>•••••</div>
+
+    <h2 class="section-title">Shop by Category</h2>
+
+    <p class="section-subtitle">
+        Choose a category to explore its available auction products.
+    </p>
+
+    <div class="category-container">
+
+        <!-- Laptops -->
+
+        <div class="category-card"
+        onclick="openCategory('Laptops & Computers')">
+
+            <div class="category-image">
+                <img src="https://i.postimg.cc/BvBCJGBs/Screenshot-2026-11-08-201736.png"
+                alt="Laptops and Computers">
+            </div>
+
+            <h3>Laptops & Computers</h3>
+
+        </div>
+
+        <!-- Smartphones -->
+
+        <div class="category-card"
+        onclick="openCategory('Smartphones')">
+
+            <div class="category-image">
+                <img src="https://i.postimg.cc/8PvM1STj/Screenshot-2026-11-08-201953.png"
+                alt="Smartphones">
+            </div>
+
+            <h3>Smartphones</h3>
+
+        </div>
+
+        <!-- Watches -->
+
+        <div class="category-card"
+        onclick="openCategory('Watches')">
+
+            <div class="category-image">
+                <img src="https://i.postimg.cc/pT75H07K/Screenshot-2026-11-08-202104.png"
+                alt="Watches">
+            </div>
+
+            <h3>Watches</h3>
+
+        </div>
+
+        <!-- Audio Devices -->
+
+        <div class="category-card"
+        onclick="openCategory('Audio Devices')">
+
+            <div class="category-image">
+                <img src="https://i.postimg.cc/qRYjzHgz/Screenshot-2026-11-08-202249.png"
+                alt="Audio Devices">
+            </div>
+
+            <h3>Audio Devices</h3>
+
+        </div>
+
+        <!-- Gaming Devices -->
+
+        <div class="category-card"
+        onclick="openCategory('Gaming Devices')">
+
+            <div class="category-image">
+                <img src="https://i.postimg.cc/B68CW7NT/Screenshot-2026-11-08-202538.png"
+                alt="Gaming Devices">
+            </div>
+
+            <h3>Gaming Devices</h3>
+
+        </div>
+
+        <!-- Cameras -->
+
+        <div class="category-card"
+        onclick="openCategory('Cameras')">
+
+            <div class="category-image">
+                <img src="https://i.postimg.cc/KcD4H9N3/Screenshot-2026-11-09-124246.png"
+                alt="Cameras">
+            </div>
+
+            <h3>Cameras</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- How It Works -->
+
+<section class="section" id="about">
+
+    <h2 class="section-title">How BidZone Works</h2>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+            <div class="step-icon">👤</div>
+            <h3>Create Account</h3>
+            <p>Register on BidZone to explore exciting electronic products.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">🔨</div>
+            <h3>Place Your Bid</h3>
+            <p>Choose your favourite gadget and place your bid.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-icon">🏆</div>
+            <h3>Win the Auction</h3>
+            <p>Become the highest bidder before the auction ends.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+
+<footer id="contact">
+
+    <div class="footer-content">
+
+        <div>
+            <h3>BidZone</h3>
+            <p>Discover. Bid. Win.</p>
+            <p>Your destination for online electronics auctions.</p>
+        </div>
+
+
+        <div>
+            <h3>Contact Us</h3>
+            <p>Email: support@bidzone.com</p>
+            <p>Phone: +91 9876543210</p>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+// Open Selected Category Page
+
+function openCategory(category) {
+    window.location.href = "category.html?category=" + encodeURIComponent(category);
+}
+
+
+// =====================================
+// LOGOUT FUNCTION
+// =====================================
+
+async function logout() {
+
+    let confirmLogout = confirm("Are you sure you want to logout?");
+
+    if (!confirmLogout) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/logout", {
+            method: "POST"
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.status === "success") {
+
+            localStorage.removeItem("bidzoneCurrentUser");
+
+            alert(result.message);
+
+            // Redirect to index.html after logout
+            window.location.href = "index.html";
+
+        } else {
+
+            alert(result.message || "Logout failed. Please try again.");
+
+        }
+
+    } catch (error) {
+
+        alert("Unable to connect to the server. Please try again.");
+
+        console.error("Logout error:", error);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

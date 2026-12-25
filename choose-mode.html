@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BidZone | Choose Your Mode</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(91,165,225,0.20), transparent 25%),
+                radial-gradient(circle at 90% 45%, rgba(91,165,225,0.18), transparent 28%),
+                linear-gradient(135deg, #d5eaff, #a8d2f3, #d5eaff);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(18,60,105,0.12);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #123c69;
+            margin-bottom: 30px;
+        }
+
+        .logo span {
+            color: #2879c7;
+        }
+
+        .welcome {
+            font-size: 30px;
+            color: #183b62;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #526e8c;
+            font-size: 15px;
+            margin-bottom: 38px;
+        }
+
+        .mode-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .mode-card {
+            border: 1px solid #d6e4f2;
+            border-radius: 13px;
+            padding: 32px 25px;
+            transition: 0.3s;
+            background: #ffffff;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-6px);
+            border-color: #2879c7;
+            box-shadow: 0 8px 22px rgba(40,121,199,0.12);
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 18px;
+        }
+
+        .mode-card h2 {
+            color: #123c69;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .mode-card p {
+            color: #526e8c;
+            font-size: 14px;
+            line-height: 1.7;
+            min-height: 70px;
+            margin-bottom: 22px;
+        }
+
+        .mode-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 13px;
+            background: #2879c7;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .mode-btn:hover {
+            background: #123c69;
+        }
+
+        .footer-text {
+            margin-top: 30px;
+            color: #526e8c;
+            font-size: 13px;
+        }
+
+        .logout-btn {
+            margin-top: 18px;
+            background: transparent;
+            border: none;
+            color: #2879c7;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 650px) {
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .mode-container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                font-size: 25px;
+            }
+
+            .mode-card p {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            Bid<span>Zone</span>
+        </div>
+
+        <h1 class="welcome">
+            Welcome, <span id="userName">User</span>!
+        </h1>
+
+        <p class="subtitle">
+            What would you like to do today?
+            Choose how you want to use BidZone.
+        </p>
+
+        <div class="mode-container">
+
+            <!-- BUYER CARD -->
+
+            <div class="mode-card">
+
+                <div class="icon">🛒</div>
+
+                <h2>Buyer</h2>
+
+                <p>
+                    Explore electronic products, discover exciting
+                    auctions, place bids and win your favourite products.
+                </p>
+
+                <button class="mode-btn" onclick="selectBuyer()">
+                    Continue as Buyer
+                </button>
+
+            </div>
+
+
+            <!-- SELLER CARD -->
+
+            <div class="mode-card">
+
+                <div class="icon">🏪</div>
+
+                <h2>Seller</h2>
+
+                <p>
+                    List your electronic products, set starting and
+                    maximum bid prices, and manage your auctions.
+                </p>
+
+                <button class="mode-btn" onclick="selectSeller()">
+                    Continue as Seller
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="footer-text">
+            You can switch between Buyer and Seller modes anytime.
+        </p>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <script>
+
+        // Check logged-in user
+
+        const currentUser = JSON.parse(
+            localStorage.getItem("bidzoneCurrentUser") || "null"
+        );
+
+        if (!currentUser) {
+
+            window.location.replace("login.html");
+
+        } else {
+
+            document.getElementById("userName").textContent =
+                currentUser.name;
+
+        }
+
+
+        // BUYER MODE
+
+        function selectBuyer() {
+
+            localStorage.setItem("bidzoneMode", "buyer");
+
+            window.location.href = "home.html";
+
+        }
+
+
+        // SELLER MODE
+
+        function selectSeller() {
+
+            localStorage.setItem("bidzoneMode", "seller");
+
+            window.location.href = "sell-product.html";
+
+        }
+
+
+        // LOGOUT
+
+        async function logout() {
+
+            try {
+
+                const response = await fetch("/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+
+                if (!response.ok) {
+                    alert("Unable to logout. Please try again.");
+                    return;
+                }
+
+                localStorage.removeItem("bidzoneCurrentUser");
+                localStorage.removeItem("bidzoneMode");
+
+                window.location.replace("login.html");
+
+            } catch (error) {
+
+                alert("Unable to connect to server.");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

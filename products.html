@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BidZone | Products</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(circle at 10% 15%, rgba(91,165,225,0.20), transparent 25%),
+        radial-gradient(circle at 90% 45%, rgba(91,165,225,0.18), transparent 28%),
+        linear-gradient(135deg, #d5eaff, #a8d2f3, #d5eaff);
+    color: #183b62;
+}
+
+/* Navbar */
+
+.navbar {
+    background: #123c69;
+    color: white;
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #72baff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #8ec5ff;
+}
+
+.nav-btn {
+    padding: 9px 20px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background: white;
+    color: #123c69;
+}
+
+/* Page Heading */
+
+.page-heading {
+    text-align: center;
+    padding: 45px 6% 25px;
+}
+
+.page-heading h1 {
+    font-size: 34px;
+    color: #123c69;
+    margin-bottom: 12px;
+}
+
+.page-heading p {
+    color: #526e8c;
+    font-size: 16px;
+}
+
+/* Search Bar */
+
+.filter-section {
+    padding: 15px 6% 30px;
+}
+
+.search-box {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid #b9d2eb;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #2879c7;
+}
+
+/* Products Section */
+
+.products-section {
+    padding: 20px 6% 50px;
+}
+
+.products-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.products-heading h2 {
+    color: #123c69;
+    font-size: 24px;
+}
+
+#productCount {
+    color: #526e8c;
+    font-size: 14px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Product Card */
+
+.product-card {
+    background: white;
+    border: 1px solid #d5e7f8;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(18,60,105,0.10);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(18,60,105,0.17);
+}
+
+.product-image {
+    height: 205px;
+    background: #f2f7fc;
+    padding: 15px;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.category-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #dcecff;
+    color: #174d86;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    color: #123c69;
+    margin-bottom: 12px;
+}
+
+.price-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.price-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.price-details span {
+    font-size: 12px;
+    color: #71849a;
+}
+
+.price-details strong {
+    font-size: 16px;
+    color: #174d86;
+}
+
+.auction-time {
+    background: #edf5fd;
+    color: #174d86;
+    padding: 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.auction-time.status-active {
+    background: #e6f6eb;
+    color: #216e39;
+}
+
+.auction-time.status-ended {
+    background: #fdeaea;
+    color: #a52834;
+}
+
+.auction-time.status-upcoming {
+    background: #fff5df;
+    color: #805b14;
+}
+
+.details-btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    background: #123c69;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.details-btn:hover {
+    background: #2879c7;
+}
+
+.no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #526e8c;
+    background: white;
+    border-radius: 10px;
+}
+
+/* Footer */
+
+footer {
+    background: #123c69;
+    color: white;
+    padding: 35px 6%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+footer h3 {
+    margin-bottom: 12px;
+}
+
+footer p,
+footer a {
+    color: #d5e6f8;
+    font-size: 13px;
+    line-height: 1.9;
+    text-decoration: none;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #416487;
+    padding-top: 18px;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media(max-width: 900px) {
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .products-heading {
+        justify-content: center;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+    <div class="logo">Bid<span>Zone</span></div>
+
+    <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="auction-results.html">Auction Results</a>
+        <a href="home.html#about">About Us</a>
+        <a href="home.html#contact">Contact Us</a>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+    </div>
+
+</nav>
+
+<!-- Page Heading -->
+
+<section class="page-heading">
+
+    <h1>Explore Auction Products</h1>
+
+    <p>
+        Discover amazing electronics, explore products
+        and find your next favourite gadget.
+    </p>
+
+</section>
+
+<!-- Search Bar -->
+
+<section class="filter-section">
+
+    <div class="search-box">
+        <input type="text"
+        id="searchInput"
+        placeholder="Search for products..."
+        oninput="displayProducts()">
+    </div>
+
+</section>
+
+<!-- Products -->
+
+<section class="products-section">
+
+    <div class="products-heading">
+        <h2>Available Auctions</h2>
+        <span id="productCount"></span>
+    </div>
+
+    <div class="product-container" id="productContainer"></div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>BidZone</h3>
+            <p>Discover. Bid. Win.</p>
+            <p>Your destination for online electronics auctions.</p>
+        </div>
+
+        <div>
+            <h3>Contact Us</h3>
+            <p>Email: support@bidzone.com</p>
+            <p>Phone: +91 9876543210</p>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+// Flask Backend URL
+const API_BASE_URL = "http://127.0.0.1:5000";
+
+let products = [];
+
+// Format Price
+function formatPrice(value) {
+    return Number(value || 0).toLocaleString("en-IN");
+}
+
+// Fetch Products from MySQL through Flask API
+async function loadProducts() {
+
+    const container = document.getElementById("productContainer");
+    const count = document.getElementById("productCount");
+
+    container.innerHTML =
+        '<div class="no-products">Loading products...</div>';
+
+    try {
+
+        const response = await fetch(`${API_BASE_URL}/api/products`);
+
+        if (!response.ok) {
+            throw new Error(`Server returned ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        products = Array.isArray(data) ? data : [];
+
+        displayProducts();
+
+    } catch (error) {
+
+        console.error("Error loading products:", error);
+
+        count.textContent = "";
+
+        container.innerHTML =
+            '<div class="no-products">Unable to load products. Make sure the Flask backend is running and try again.</div>';
+    }
+}
+
+// Display Products
+function displayProducts() {
+
+    const container = document.getElementById("productContainer");
+
+    const search = document
+        .getElementById("searchInput")
+        .value.trim()
+        .toLowerCase();
+
+    const filteredProducts = products.filter(product => {
+
+        const name = String(product.product_name || "").toLowerCase();
+
+        const category = String(product.category || "").toLowerCase();
+
+        return name.includes(search) || category.includes(search);
+
+    });
+
+    document.getElementById("productCount").textContent =
+        `${filteredProducts.length} Products Found`;
+
+    if (filteredProducts.length === 0) {
+
+        container.innerHTML =
+            '<div class="no-products">No products found. Try another search.</div>';
+
+        return;
+    }
+
+    container.innerHTML = filteredProducts.map(product => {
+
+        const id = Number(product.product_id);
+
+        const name = String(product.product_name || "Unnamed Product");
+
+        const category = String(product.category || "Other");
+
+        const image = product.image_url ||
+            "https://placehold.co/400x250/eaf3fc/174d86?text=BidZone+Product";
+
+        const startingPrice = Number(product.starting_price || 0);
+
+        const currentBid = Number(product.current_bid ?? product.starting_price ?? 0);
+
+        const maxBid = Number(product.max_bid || 0);
+
+        const rawStatus = String(product.auction_status || "Unknown").toLowerCase();
+
+        const statusLabel =
+            rawStatus === "active" ? "Active" :
+            rawStatus === "closed" ? "Ended" :
+            rawStatus === "upcoming" ? "Upcoming" : "Status unavailable";
+
+        const statusClass =
+            rawStatus === "active" ? "status-active" :
+            rawStatus === "closed" ? "status-ended" :
+            rawStatus === "upcoming" ? "status-upcoming" : "";
+
+        return `
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    <span class="category-label">
+                        ${escapeHTML(category)}
+                    </span>
+
+                    <img src="${escapeHTML(image)}"
+                         alt="${escapeHTML(name)}"
+                         onerror="this.src='https://placehold.co/400x250/eaf3fc/174d86?text=BidZone+Product'">
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>${escapeHTML(name)}</h3>
+
+                    <div class="price-details">
+
+                        <div>
+                            <span>Starting Price</span>
+                            <strong>₹${formatPrice(startingPrice)}</strong>
+                        </div>
+
+                        <div>
+                            <span>Current Bid</span>
+                            <strong>₹${formatPrice(currentBid)}</strong>
+                        </div>
+
+                        <div>
+                            <span>Maximum Bid</span>
+                            <strong>₹${formatPrice(maxBid)}</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="auction-time ${statusClass}">
+                        Auction Status: ${statusLabel}
+                    </div>
+
+                    <button class="details-btn"
+                            onclick="viewDetails(${id})">
+                        View Details →
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
+
+// Escape HTML
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+
+    }[character]));
+
+}
+
+// View Product Details
+function viewDetails(id) {
+
+    window.location.href =
+        "product-details.html?id=" + encodeURIComponent(id);
+
+}
+
+// Logout
+function logout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+
+        localStorage.removeItem("bidzoneCurrentUser");
+
+        localStorage.removeItem("bidzoneMode");
+
+        window.location.href = "login.html";
+    }
+
+}
+
+// Load Products when Page Opens
+loadProducts();
+
+</script>
+
+</body>
+</html>

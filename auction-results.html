@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Auction Results | BidZone</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #243247;
+        }
+
+        /* Header */
+        header {
+            background: #153b68;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #b9d9ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, #153b68, #2875b9);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #e1edfa;
+        }
+
+        /* Main Container */
+        .container {
+            width: 88%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        /* Section Heading */
+        .section-heading {
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+            color: #243247;
+        }
+
+        /* Auction Cards */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 22px;
+        }
+
+        .auction-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s ease;
+        }
+
+        .auction-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .auction-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #e8eef5;
+        }
+
+        .card-content {
+            padding: 19px;
+        }
+
+        .card-content h3 {
+            font-size: 19px;
+            margin-bottom: 9px;
+            color: #183e68;
+        }
+
+        .category {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 14px;
+        }
+
+        .detail span:first-child {
+            color: #68778a;
+        }
+
+        .detail strong {
+            text-align: right;
+            color: #263c55;
+        }
+
+        /* Auction Status */
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .status.active {
+            background: #e0f2e8;
+            color: #187443;
+        }
+
+        .status.closed {
+            background: #fce5e5;
+            color: #b42318;
+        }
+
+        .status.upcoming {
+            background: #fff1d6;
+            color: #946200;
+        }
+
+        /* Messages */
+        .empty,
+        .message {
+            background: white;
+            padding: 35px 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: #68778a;
+            grid-column: 1 / -1;
+        }
+
+        .error {
+            color: #b42318;
+        }
+
+        /* Footer */
+        footer {
+            background: #153b68;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 55px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 650px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">BidZone</div>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="products.html">Explore Products</a>
+            <a href="auction-results.html">Auction Results</a>
+            <a href="index.html">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>Auction Results</h1>
+
+        <p>
+            Explore auction activity, highest bids and winning bidders.
+        </p>
+
+    </section>
+
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <section>
+
+            <div class="section-heading">
+                <h2>All Auction Records</h2>
+            </div>
+
+            <div id="results" class="results-grid">
+
+                <div class="message">
+                    Loading auction results...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+
+        let allAuctions = [];
+
+
+        // Format Price
+        function formatPrice(amount) {
+
+            return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+                maximumFractionDigits: 2
+            });
+
+        }
+
+
+        // Format Date
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "Not available";
+            }
+
+            const date = new Date(
+                dateValue.replace(" ", "T")
+            );
+
+            if (isNaN(date.getTime())) {
+                return dateValue;
+            }
+
+            return date.toLocaleString("en-IN", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            });
+
+        }
+
+
+        // Prevent HTML Injection
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[char];
+
+            });
+
+        }
+
+
+        // Load Auction Results From Flask
+        async function loadAuctionResults() {
+
+            const resultsDiv = document.getElementById("results");
+
+            try {
+
+                const response = await fetch("/api/auction-results", {
+                    credentials: "same-origin"
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to load auction results."
+                    );
+
+                }
+
+                allAuctions = data.auctions || [];
+
+                displayAuctions(allAuctions);
+
+            }
+
+            catch (error) {
+
+                console.error("Auction Results Error:", error);
+
+                resultsDiv.innerHTML = `
+                    <div class="message error">
+                        Unable to load auction results.
+                        <br><br>
+                        ${escapeHTML(error.message)}
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        // Display All Auction Records
+        function displayAuctions(auctions) {
+
+            const resultsDiv = document.getElementById("results");
+
+            if (auctions.length === 0) {
+
+                resultsDiv.innerHTML = `
+                    <div class="empty">
+                        <h3>No auction records found</h3>
+                        <p>There are no auctions available yet.</p>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            resultsDiv.innerHTML = auctions.map(auction => {
+
+                const status = String(
+                    auction.auction_status || "Upcoming"
+                ).toLowerCase();
+
+                const image = auction.image_url || "";
+
+                return `
+
+                    <div class="auction-card">
+
+                        <img
+                            src="${escapeHTML(image)}"
+                            alt="${escapeHTML(auction.product_name)}"
+                            onerror="this.style.display='none'"
+                        >
+
+                        <div class="card-content">
+
+                            <h3>
+                                ${escapeHTML(auction.product_name)}
+                            </h3>
+
+                            <p class="category">
+                                ${escapeHTML(auction.category)}
+                            </p>
+
+
+                            <div class="detail">
+                                <span>Starting Price</span>
+
+                                <strong>
+                                    ${formatPrice(auction.starting_price)}
+                                </strong>
+                            </div>
+
+
+                            <div class="detail">
+                                <span>Highest Bid</span>
+
+                                <strong>
+                                    ${auction.highest_bid == null
+                                        ? "No bids yet"
+                                        : formatPrice(auction.highest_bid)}
+                                </strong>
+                            </div>
+
+
+                            <div class="detail">
+                                <span>Highest Bidder</span>
+
+                                <strong>
+                                    ${escapeHTML(
+                                        auction.bidder_name || "No bids yet"
+                                    )}
+                                </strong>
+                            </div>
+
+
+                            <div class="detail">
+                                <span>End Date</span>
+
+                                <strong>
+                                    ${escapeHTML(formatDate(auction.end_time))}
+                                </strong>
+                            </div>
+
+
+                            <span class="status ${escapeHTML(status)}">
+                                ${escapeHTML(auction.auction_status)}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+        }
+
+
+        // Load Results When Page Opens
+        loadAuctionResults();
+
+    </script>
+
+</body>
+
+</html>

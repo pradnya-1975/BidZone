@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidZone | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f1f5fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 560px;
+            display: flex;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.10);
+        }
+
+        .left-section {
+            width: 45%;
+            background: linear-gradient(145deg, #123c69, #2563a6);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .logo span {
+            color: #8ec5ff;
+        }
+
+        .left-section h1 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .left-section p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #e1edfa;
+        }
+
+        .auction-icon {
+            font-size: 100px;
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        .right-section {
+            width: 55%;
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .heading {
+            margin-bottom: 35px;
+        }
+
+        .heading h2 {
+            font-size: 30px;
+            color: #183b62;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d6dfeb;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #2876c7;
+            box-shadow: 0 0 5px rgba(40,118,199,0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #246bb2;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #174d86;
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .register-link a {
+            color: #246bb2;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #message {
+            font-size: 13px;
+            margin-bottom: 12px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        @media(max-width: 750px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-section,
+            .right-section {
+                width: 100%;
+            }
+
+            .left-section {
+                padding: 30px;
+                text-align: center;
+            }
+
+            .left-section h1 {
+                font-size: 26px;
+            }
+
+            .auction-icon {
+                display: none;
+            }
+
+            .right-section {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-section">
+
+        <div class="logo">Bid<span>Zone</span></div>
+
+        <h1>Welcome Back!</h1>
+
+        <p>
+            Log in to your BidZone account and explore exciting
+            auctions. Discover amazing products, place your bids
+            and get a chance to win.
+        </p>
+
+        <div class="auction-icon">🔨</div>
+
+    </div>
+
+    <div class="right-section">
+
+        <div class="heading">
+            <h2>Login</h2>
+            <p>Enter your account details to continue.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <p id="message" role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="register.html">Register Now</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const message = document.getElementById("message");
+    const loginBtn = document.querySelector(".login-btn");
+
+    message.style.color = "red";
+    message.innerText = "";
+
+    // Email validation
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.innerText = "Please enter a valid email address.";
+        return;
+    }
+
+    // Password validation
+    if (password.trim() === "") {
+        message.innerText = "Please enter your password.";
+        return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.innerText = "Logging in...";
+
+    try {
+
+        const response = await fetch("/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.innerText =
+                result.message || "Invalid email or password.";
+            return;
+        }
+
+        // Save logged-in user information
+        localStorage.setItem(
+            "bidzoneCurrentUser",
+            JSON.stringify({
+                user_id: result.user.user_id,
+                name: result.user.name,
+                email: result.user.email
+            })
+        );
+
+        message.style.color = "green";
+        message.innerText = "Login successful! Redirecting...";
+
+        // Redirect to Buyer / Seller selection
+        window.location.href = "choose-mode.html";
+
+    } catch (error) {
+
+        message.innerText =
+            "Unable to connect to server. Please try again.";
+
+    } finally {
+
+        loginBtn.disabled = false;
+        loginBtn.innerText = "Login";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

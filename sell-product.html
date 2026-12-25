@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell a Product | BidZone</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 30px 15px;
+            color: #183b62;
+            background:
+                radial-gradient(circle at 10% 15%, rgba(91,165,225,0.20), transparent 25%),
+                radial-gradient(circle at 90% 45%, rgba(91,165,225,0.18), transparent 28%),
+                linear-gradient(135deg, #d5eaff, #a8d2f3, #d5eaff);
+        }
+
+        .navbar {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 15px 25px;
+            background: #123c69;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #72baff;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #8ec5ff;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 35px auto;
+            padding: 32px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 22px rgba(18,60,105,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #123c69;
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #526e8c;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #183b62;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c7d9eb;
+            border-radius: 7px;
+            font-size: 15px;
+            color: #183b62;
+            background: #fff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2879c7;
+            box-shadow: 0 0 0 2px rgba(40,121,199,0.10);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .hint {
+            display: block;
+            margin-top: 5px;
+            color: #526e8c;
+            font-size: 12px;
+        }
+
+        .price-note {
+            background: #eaf3fc;
+            padding: 13px;
+            border-radius: 7px;
+            font-size: 13px;
+            color: #183b62;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #2879c7;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #123c69;
+        }
+
+        button:disabled {
+            background: #8daac5;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2879c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            color: #123c69;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links a {
+                margin: 0 7px;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="sell-product.html" class="logo">Bid<span>Zone</span></a>
+
+        <div class="nav-links">
+            <a href="sell-product.html">Sell Product</a>
+            <a href="my-listings.html">My Listings</a>
+            <a href="#" id="logoutLink">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h1>Sell Your Product</h1>
+
+        <p class="subtitle">
+            List your electronic product and let buyers compete through bidding.
+        </p>
+
+        <form id="sellForm">
+
+            <div class="form-group">
+                <label for="productName">Product Name</label>
+                <input
+                    type="text"
+                    id="productName"
+                    maxlength="150"
+                    placeholder="Enter product name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="category">Product Category</label>
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Laptops & Computers">Laptops & Computers</option>
+                    <option value="Smartphones">Smartphones</option>
+                    <option value="Watches">Watches</option>
+                    <option value="Audio Devices">Audio Devices</option>
+                    <option value="Gaming Devices">Gaming Devices</option>
+                    <option value="Cameras">Cameras</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Product Description</label>
+
+                <textarea
+                    id="description"
+                    placeholder="Enter product specifications and condition"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="startingPrice">Starting Price (₹)</label>
+
+                <input
+                    type="number"
+                    id="startingPrice"
+                    min="1"
+                    step="0.01"
+                    placeholder="Enter starting price"
+                    required
+                >
+
+                <span class="hint">
+                    This is the initial price from which bidding starts.
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="maxBid">Maximum Bid Price (₹)</label>
+
+                <input
+                    type="number"
+                    id="maxBid"
+                    min="1"
+                    step="0.01"
+                    placeholder="Enter maximum bid price"
+                    required
+                >
+
+                <span class="hint">
+                    The auction will not accept bids above this amount.
+                </span>
+            </div>
+
+            <div class="price-note">
+                <strong>Bidding Rules</strong><br>
+                • Minimum bid increment: ₹500<br>
+                • Maximum bid cannot exceed the seller's specified limit.<br>
+                • Maximum bid price must be greater than starting price.
+            </div>
+
+            <div class="form-group">
+                <label for="imageUrl">Product Image URL (Optional)</label>
+
+                <input
+                    type="url"
+                    id="imageUrl"
+                    placeholder="https://example.com/product-image.jpg"
+                >
+            </div>
+
+            <button type="submit" id="submitBtn">
+                Publish Product
+            </button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+        </form>
+
+
+    </div>
+
+    <script>
+        // Seller pages are available only after selecting Seller mode at login.
+        const currentUser = localStorage.getItem("bidzoneCurrentUser");
+        const selectedMode = localStorage.getItem("bidzoneMode");
+
+        if (!currentUser || selectedMode !== "seller") {
+            window.location.replace("login.html");
+        }
+
+        document.getElementById("logoutLink").addEventListener("click", async function(event) {
+            event.preventDefault();
+
+            try {
+                await fetch("/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+            } catch (error) {
+                // Continue with local logout even if the request fails.
+            }
+
+            localStorage.removeItem("bidzoneCurrentUser");
+            localStorage.removeItem("bidzoneMode");
+            window.location.href = "login.html";
+        });
+
+        const sellForm = document.getElementById("sellForm");
+        const message = document.getElementById("message");
+        const submitBtn = document.getElementById("submitBtn");
+
+        sellForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const productName =
+                document.getElementById("productName").value.trim();
+
+            const category =
+                document.getElementById("category").value;
+
+            const description =
+                document.getElementById("description").value.trim();
+
+            const startingPrice =
+                Number(document.getElementById("startingPrice").value);
+
+            const maxBid =
+                Number(document.getElementById("maxBid").value);
+
+            const imageUrl =
+                document.getElementById("imageUrl").value.trim();
+
+            message.textContent = "";
+
+            // Validate product name
+            if (!productName) {
+                showMessage("Please enter the product name.", "red");
+                return;
+            }
+
+            // Validate description
+            if (!description) {
+                showMessage("Please enter the product description.", "red");
+                return;
+            }
+
+            // Validate starting price
+            if (!Number.isFinite(startingPrice) || startingPrice <= 0) {
+                showMessage("Please enter a valid starting price.", "red");
+                return;
+            }
+
+            // Validate maximum bid
+            if (!Number.isFinite(maxBid) || maxBid <= startingPrice) {
+                showMessage(
+                    "Maximum bid price must be greater than starting price.",
+                    "red"
+                );
+                return;
+            }
+
+            // Prepare product data
+            const product = {
+                product_name: productName,
+                category: category,
+                description: description,
+                starting_price: startingPrice,
+                max_bid: maxBid,
+                image_url: imageUrl || null
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Publishing...";
+
+            try {
+
+                const response = await fetch("/api/seller/products", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify(product)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message ||
+                        result.error ||
+                        "Unable to publish product."
+                    );
+                }
+
+                showMessage(
+                    "Product published successfully!",
+                    "green"
+                );
+
+                sellForm.reset();
+
+            } catch (error) {
+
+                showMessage(error.message, "red");
+
+            } finally {
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Publish Product";
+
+            }
+
+        });
+
+        function showMessage(text, color) {
+            message.textContent = text;
+            message.style.color = color;
+        }
+    </script>
+
+</body>
+</html>

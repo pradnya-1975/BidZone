@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BidZone | Product Details</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(circle at 10% 15%, rgba(91,165,225,0.20), transparent 25%),
+        radial-gradient(circle at 90% 45%, rgba(91,165,225,0.18), transparent 28%),
+        linear-gradient(135deg, #d5eaff, #a8d2f3, #d5eaff);
+    color: #183b62;
+}
+
+/* Navbar */
+
+.navbar {
+    background: #123c69;
+    color: white;
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #72baff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #8ec5ff;
+}
+
+.nav-btn {
+    padding: 9px 20px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background: white;
+    color: #123c69;
+}
+
+/* Page Heading */
+
+.page-heading {
+    text-align: center;
+    padding: 35px 6% 15px;
+}
+
+.page-heading h1 {
+    font-size: 32px;
+    color: #123c69;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #526e8c;
+}
+
+/* Product Details */
+
+.details-container {
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 0 25px;
+}
+
+.details-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "image info"
+        "specs info";
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 7px 22px rgba(18,60,105,0.12);
+}
+
+/* Product Image */
+
+.product-image {
+    grid-area: image;
+    background: #f0f6fc;
+    min-height: 420px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+/* Product Information */
+
+.product-info {
+    grid-area: info;
+    padding: 35px;
+}
+
+.category-label {
+    display: inline-block;
+    background: #dcecff;
+    color: #174d86;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product-info h2 {
+    color: #123c69;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #29445F;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+/* Price Details */
+
+.price-box {
+    background: #edf5fd;
+    padding: 18px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.price-row:last-child {
+    margin-bottom: 0;
+}
+
+.price-row span,
+.price-row strong {
+    color: #29445F;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Auction Timer */
+
+.auction-time {
+    background: #fff5df;
+    color: #805b14;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 22px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Specifications */
+
+.specifications {
+    grid-area: specs;
+    padding: 25px 35px 35px;
+    background: white;
+    border-top: 1px solid #e0e9f4;
+}
+
+.specifications h3 {
+    color: #29445F;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.specifications ul,
+.specifications li {
+    color: #29445F;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.specifications ul {
+    padding-left: 20px;
+    line-height: 1.9;
+}
+
+.specifications li {
+    margin-bottom: 5px;
+}
+
+/* Bidding Section */
+
+.bidding-section {
+    border-top: 1px solid #e0e9f4;
+    padding-top: 22px;
+}
+
+.bidding-section h3 {
+    color: #29445F;
+    font-weight: 700;
+    margin-bottom: 13px;
+    font-size: 20px;
+}
+
+.bidding-section label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #29445F;
+    font-weight: 600;
+}
+
+.bid-guidance {
+    color: #29445F;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: -5px 0 13px;
+}
+
+.bidding-section input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b9d2eb;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 14px;
+}
+
+.bidding-section input:focus {
+    border-color: #2879c7;
+}
+
+.bid-btn {
+    width: 100%;
+    padding: 13px;
+    background: #123c69;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.bid-btn:hover {
+    background: #2879c7;
+}
+
+.bid-btn:disabled {
+    background: #8298ad;
+    cursor: not-allowed;
+}
+
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+/* Not Found */
+
+.not-found {
+    background: white;
+    padding: 45px 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.not-found h2 {
+    margin-bottom: 12px;
+    color: #123c69;
+}
+
+.not-found p {
+    color: #647b94;
+    margin-bottom: 20px;
+}
+
+/* Footer */
+
+footer {
+    background: #123c69;
+    color: white;
+    padding: 35px 6%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+footer h3 {
+    margin-bottom: 12px;
+}
+
+footer p,
+footer a {
+    color: #d5e6f8;
+    font-size: 13px;
+    line-height: 1.9;
+    text-decoration: none;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #416487;
+    padding-top: 18px;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media(max-width: 750px) {
+    .details-card {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "image"
+            "specs"
+            "info";
+    }
+
+    .specifications {
+        padding: 25px;
+    }
+
+    .product-image {
+        min-height: 280px;
+    }
+
+    .product-info {
+        padding: 25px;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .details-container {
+        padding: 0 15px;
+    }
+
+    .product-info h2 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+    <div class="logo">Bid<span>Zone</span></div>
+
+    <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="auction-results.html">Auction Results</a>
+        <a href="home.html#about">About Us</a>
+        <a href="home.html#contact">Contact Us</a>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+    </div>
+</nav>
+
+<!-- Page Heading -->
+
+<section class="page-heading">
+    <h1>Product Details</h1>
+    <p>Explore the product information and place your bid.</p>
+</section>
+
+<!-- Product Details -->
+
+<section class="details-container" id="detailsContainer">
+    <div class="details-card">
+
+        <div class="product-image">
+            <img id="productImage" src="" alt="Product Image">
+        </div>
+
+        <div class="specifications">
+            <h3>Product Specifications</h3>
+            <ul id="productSpecifications"></ul>
+        </div>
+
+        <div class="product-info">
+            <span class="category-label" id="productCategory"></span>
+
+            <h2 id="productName"></h2>
+
+            <p class="description" id="productDescription"></p>
+
+            <div class="price-box">
+                <div class="price-row">
+                    <span>Starting Price</span>
+                    <strong id="startingPrice"></strong>
+                </div>
+
+                <div class="price-row">
+                    <span>Current Highest Bid</span>
+                    <strong id="currentBid"></strong>
+                </div>
+            </div>
+
+            <div class="auction-time">
+                <span id="auctionTimer">Loading auction time...</span>
+            </div>
+
+            <div class="bidding-section">
+                <h3>Place Your Bid</h3>
+
+                <label for="bidAmount">Enter Your Bid Amount (₹)</label>
+
+                <p class="bid-guidance" id="bidGuidance"></p>
+
+                <input
+                    type="number"
+                    id="bidAmount"
+                    placeholder="Enter amount"
+                    min="1"
+                    step="1"
+                >
+
+                <button class="bid-btn" id="placeBidBtn" onclick="placeBid()">
+                    Place Bid
+                </button>
+
+                <p class="message" id="bidMessage"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Product Not Found -->
+
+<div class="details-container" id="notFound" style="display:none;">
+    <div class="not-found">
+        <h2>Product Not Found!</h2>
+        <p>The product you are looking for does not exist.</p>
+    </div>
+</div>
+
+<!-- Footer -->
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>BidZone</h3>
+            <p>Discover. Bid. Win.</p>
+            <p>Your destination for online electronics auctions.</p>
+        </div>
+
+        <div>
+            <h3>Contact Us</h3>
+            <p>Email: support@bidzone.com</p>
+            <p>Phone: +91 9876543210</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const productId = Number(params.get("id"));
+const MIN_BID_INCREMENT = 500;
+
+let product = null;
+let auctionClosed = false;
+let timerInterval = null;
+let expiryCheckInProgress = false;
+
+function formatPrice(amount) {
+    return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+        maximumFractionDigits: 0
+    });
+}
+
+function isAuctionStatusClosed(status) {
+    return String(status || "").toLowerCase() === "closed";
+}
+
+function getMinimumNextBid() {
+    return Number(product?.current_bid || product?.starting_price || 0) +
+        MIN_BID_INCREMENT;
+}
+
+function showMessage(message, success = false) {
+    const element = document.getElementById("bidMessage");
+    element.style.color = success ? "#218838" : "#c0392b";
+    element.textContent = message;
+}
+
+function showNotFound(message = "The product you are looking for does not exist.") {
+    document.getElementById("detailsContainer").style.display = "none";
+    document.getElementById("notFound").style.display = "block";
+    document.querySelector("#notFound .not-found p").textContent = message;
+}
+
+function updateBidGuidance() {
+    if (!product || auctionClosed) return;
+
+    const minimum = getMinimumNextBid();
+    const input = document.getElementById("bidAmount");
+
+    input.min = minimum;
+    input.max = Number(product.max_bid);
+
+    document.getElementById("bidGuidance").textContent =
+        "Minimum next bid: " + formatPrice(minimum) +
+        " | Maximum allowed bid: " + formatPrice(product.max_bid) +
+        ". Minimum increase: ₹500.";
+}
+
+function showClosedAuction() {
+    auctionClosed = true;
+
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    document.getElementById("auctionTimer").textContent = "Auction Ended";
+    document.getElementById("bidAmount").disabled = true;
+    document.getElementById("placeBidBtn").disabled = true;
+
+    const message = product.highest_bidder
+        ? "Auction Winner: " + product.highest_bidder +
+          ". Winning Bid: " + formatPrice(product.current_bid)
+        : "Auction ended. No bids were placed.";
+
+    document.getElementById("bidMessage").style.color = "#174d86";
+    document.getElementById("bidMessage").textContent = message;
+
+    document.getElementById("bidGuidance").textContent =
+        "Bidding is closed. Final highest bid: " +
+        formatPrice(product.current_bid) + ".";
+}
+
+function showExpiredWaitingForResult() {
+    auctionClosed = true;
+
+    document.getElementById("auctionTimer").textContent = "Auction Ended";
+    document.getElementById("bidAmount").disabled = true;
+    document.getElementById("placeBidBtn").disabled = true;
+
+    document.getElementById("bidGuidance").textContent =
+        "Bidding time has ended. The final auction result is being updated.";
+
+    document.getElementById("bidMessage").style.color = "#174d86";
+    document.getElementById("bidMessage").textContent =
+        "The auction has ended. Please refresh the page shortly to view the final result.";
+}
+
+async function checkExpiredAuction() {
+    if (expiryCheckInProgress) return;
+
+    expiryCheckInProgress = true;
+    auctionClosed = true;
+
+    document.getElementById("auctionTimer").textContent = "Auction Ended";
+    document.getElementById("bidAmount").disabled = true;
+    document.getElementById("placeBidBtn").disabled = true;
+
+    document.getElementById("bidGuidance").textContent =
+        "Checking the final auction result...";
+
+    try {
+        await refreshCurrentProduct(true);
+    } finally {
+        expiryCheckInProgress = false;
+    }
+}
+
+function updateTimer() {
+    if (!product || auctionClosed) return;
+
+    const endTime = new Date(String(product.end_time || "").replace(" ", "T"));
+    const endTimestamp = endTime.getTime();
+
+    if (!Number.isFinite(endTimestamp)) {
+        document.getElementById("auctionTimer").textContent =
+            "Auction end time unavailable";
+        return;
+    }
+
+    const remaining = endTimestamp - Date.now();
+
+    if (remaining <= 0) {
+        checkExpiredAuction();
+        return;
+    }
+
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    document.getElementById("auctionTimer").textContent =
+        "Ends in: " + days + "d " + hours + "h " +
+        minutes + "m " + seconds + "s";
+}
+
+async function loadProduct() {
+    if (!Number.isInteger(productId) || productId <= 0) {
+        showNotFound();
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "/api/products/" + encodeURIComponent(productId),
+            {
+                credentials: "same-origin"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            showNotFound(result.message || "Unable to load this product.");
+            return;
+        }
+
+        product = result;
+
+        document.getElementById("productName").textContent =
+            product.product_name;
+
+        document.getElementById("productCategory").textContent =
+            product.category;
+
+        document.getElementById("productImage").src =
+            product.image_url ||
+            "https://placehold.co/500x350/eaf3fc/174d86?text=BidZone+Product";
+
+        document.getElementById("productDescription").textContent =
+            product.description || "No product description available.";
+
+        document.getElementById("startingPrice").textContent =
+            formatPrice(product.starting_price);
+
+        document.getElementById("currentBid").textContent =
+            formatPrice(product.current_bid);
+
+        const specifications = [
+            "Product ID: " + product.product_id,
+            "Category: " + product.category,
+            "Starting Price: " + formatPrice(product.starting_price),
+            "Maximum Bid Limit: " + formatPrice(product.max_bid)
+        ];
+
+        document.getElementById("productSpecifications").innerHTML = "";
+
+        specifications.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            document.getElementById("productSpecifications").appendChild(li);
+        });
+
+        document.getElementById("productImage").onerror = function () {
+            this.onerror = null;
+            this.src =
+                "https://placehold.co/500x350/eaf3fc/174d86?text=BidZone+Product";
+        };
+
+        if (isAuctionStatusClosed(product.auction_status)) {
+            showClosedAuction();
+        } else {
+            auctionClosed = false;
+            updateBidGuidance();
+            updateTimer();
+
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+    } catch (error) {
+        console.error("Product details loading error:", error);
+
+        showNotFound(
+            "Unable to connect to the server. Please make sure Flask is running."
+        );
+    }
+}
+
+/* Place Bid */
+
+async function placeBid() {
+    if (!product || auctionClosed) return;
+
+    const input = document.getElementById("bidAmount");
+    const bidAmount = Number(input.value);
+    const minimumBid = getMinimumNextBid();
+    const maximumBid = Number(product.max_bid);
+
+    if (!input.value || !Number.isSafeInteger(bidAmount) || bidAmount <= 0) {
+        showMessage("Please enter a valid whole-number bid amount.");
+        return;
+    }
+
+    if (!Number.isFinite(maximumBid) || maximumBid <= 0) {
+        showMessage("The maximum bid limit is not configured correctly.");
+        return;
+    }
+
+    if (bidAmount < minimumBid) {
+        showMessage("Your bid must be at least " + formatPrice(minimumBid) + ".");
+        return;
+    }
+
+    if (bidAmount > maximumBid) {
+        showMessage(
+            "Your bid cannot exceed the maximum limit of " +
+            formatPrice(maximumBid) + "."
+        );
+        return;
+    }
+
+    if (!product.auction_id) {
+        showMessage("This product does not have an active auction.");
+        return;
+    }
+
+    const button = document.getElementById("placeBidBtn");
+    button.disabled = true;
+
+    try {
+        const response = await fetch(
+            "/api/auctions/" + encodeURIComponent(product.auction_id) + "/bids",
+            {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    bid_amount: bidAmount
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            showMessage(result.message || "Unable to place your bid.");
+            await refreshCurrentProduct();
+            return;
+        }
+
+        product.current_bid = Number(result.current_bid);
+
+        if (result.highest_bidder !== undefined) {
+            product.highest_bidder = result.highest_bidder;
+        }
+
+        document.getElementById("currentBid").textContent =
+            formatPrice(product.current_bid);
+
+        input.value = "";
+
+        document.getElementById("bidMessage").style.color = "#218838";
+        document.getElementById("bidMessage").textContent =
+            result.message || "Your bid has been placed successfully.";
+
+        if (result.auction_closed ||
+            isAuctionStatusClosed(result.auction_status)) {
+            product.auction_status = "Closed";
+            showClosedAuction();
+        } else {
+            updateBidGuidance();
+        }
+
+    } catch (error) {
+        console.error("Bid error:", error);
+        showMessage("Unable to connect to the server. Please try again.");
+
+    } finally {
+        if (!auctionClosed) {
+            button.disabled = false;
+        }
+    }
+}
+
+/* Refresh Current Bid, Auction Status and Timer */
+
+async function refreshCurrentProduct(fromExpiry = false) {
+    try {
+        const response = await fetch(
+            "/api/products/" + encodeURIComponent(productId),
+            {
+                credentials: "same-origin"
+            }
+        );
+
+        if (!response.ok) {
+            if (fromExpiry) {
+                showExpiredWaitingForResult();
+            }
+            return;
+        }
+
+        const latest = await response.json();
+        product = latest;
+
+        document.getElementById("currentBid").textContent =
+            formatPrice(product.current_bid);
+
+        if (isAuctionStatusClosed(product.auction_status)) {
+            showClosedAuction();
+            return;
+        }
+
+        const endTime = new Date(
+            String(product.end_time || "").replace(" ", "T")
+        );
+
+        const hasExpired = Number.isFinite(endTime.getTime()) &&
+            endTime.getTime() <= Date.now();
+
+        if (fromExpiry || hasExpired) {
+            showExpiredWaitingForResult();
+            return;
+        }
+
+        auctionClosed = false;
+
+        document.getElementById("bidAmount").disabled = false;
+        document.getElementById("placeBidBtn").disabled = false;
+
+        updateBidGuidance();
+        updateTimer();
+
+    } catch (error) {
+        console.error("Unable to refresh current bid:", error);
+
+        if (fromExpiry) {
+            showExpiredWaitingForResult();
+        }
+    }
+}
+
+/* Logout */
+
+async function logout() {
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    try {
+        await fetch("/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+    } catch (error) {
+        console.error("Logout error:", error);
+    }
+
+    localStorage.removeItem("bidzoneCurrentUser");
+
+    window.location.href = "/index.html";
+}
+
+loadProduct();
+</script>
+
+</body>
+</html>

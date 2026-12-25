@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BidZone | Create Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f1f5fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+            display: flex;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.10);
+        }
+
+        /* Left Section */
+        .left-section {
+            width: 40%;
+            background: linear-gradient(145deg, #123c69, #2563a6);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .logo span {
+            color: #8ec5ff;
+        }
+
+        .left-section h1 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .left-section p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #e1edfa;
+        }
+
+        .auction-icon {
+            font-size: 100px;
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        /* Right Section */
+        .right-section {
+            width: 60%;
+            padding: 40px 55px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h2 {
+            font-size: 28px;
+            color: #183b62;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 7px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d6dfeb;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #2876c7;
+            box-shadow: 0 0 5px rgba(40,118,199,0.2);
+        }
+
+        .password-info {
+            color: #777;
+            font-size: 11px;
+            display: block;
+            margin-top: 6px;
+        }
+
+        /* Register Button */
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: #246bb2;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background: #174d86;
+        }
+
+        /* Login Link */
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #246bb2;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #message {
+            font-size: 13px;
+            margin-bottom: 12px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 750px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-section,
+            .right-section {
+                width: 100%;
+            }
+
+            .left-section {
+                padding: 30px;
+                text-align: center;
+            }
+
+            .left-section h1 {
+                font-size: 26px;
+            }
+
+            .auction-icon {
+                display: none;
+            }
+
+            .right-section {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Left Section -->
+    <div class="left-section">
+
+        <div class="logo">Bid<span>Zone</span></div>
+
+        <h1>Discover. Bid. Win.</h1>
+
+        <p>
+            Welcome to BidZone, your destination for exciting
+            online auctions. Explore unique products, place
+            your bids and win amazing deals.
+        </p>
+
+        <div class="auction-icon">🔨</div>
+
+    </div>
+
+    <!-- Registration Section -->
+    <div class="right-section">
+
+        <div class="heading">
+            <h2>Create Account</h2>
+            <p>Join BidZone and start your bidding journey.</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+
+            <!-- Full Name -->
+            <div class="input-group">
+                <label for="fullname">Full Name</label>
+                <input
+                    type="text"
+                    id="fullname"
+                    placeholder="Enter your full name"
+                    maxlength="60"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <!-- Email -->
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@gmail.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="input-group">
+                <label for="mobile">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="mobile"
+                    placeholder="Enter 10 digit mobile number"
+                    maxlength="10"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <!-- Password -->
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <small class="password-info">
+                    Minimum 8 characters with uppercase, lowercase
+                    and at least one number.
+                </small>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm password"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <!-- Error / Success Message -->
+            <p id="message" role="alert" aria-live="polite"></p>
+
+            <!-- Create Account Button -->
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <!-- Login Link -->
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Registration Form Validation and Backend Connection
+
+    document.getElementById("registerForm")
+    .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        let fullname = document.getElementById("fullname").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let mobile = document.getElementById("mobile").value.trim();
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+
+        let message = document.getElementById("message");
+        let registerBtn = document.querySelector(".register-btn");
+
+        message.style.color = "red";
+        message.innerText = "";
+
+        // 1. Full Name Validation
+        // Only alphabets and spaces allowed
+
+        if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(fullname)) {
+
+            message.innerText =
+                "Full name should contain only alphabets and spaces.";
+
+            return;
+        }
+
+        // 2. Email Validation
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+            message.innerText =
+                "Please enter a valid email address.";
+
+            return;
+        }
+
+        // 3. Mobile Number Validation
+        // Exactly 10 digits, starting from 6 to 9
+
+        if (!/^[6-9]\d{9}$/.test(mobile)) {
+
+            message.innerText =
+                "Please enter a valid 10-digit mobile number.";
+
+            return;
+        }
+
+        // 4. Password Validation
+        // Minimum 8 characters
+        // At least one uppercase letter
+        // At least one lowercase letter
+        // At least one number
+
+        let passwordPattern =
+            /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/;
+
+        if (!passwordPattern.test(password)) {
+
+            message.innerText =
+                "Password must contain at least 8 characters, one uppercase letter, one lowercase letter and one number.";
+
+            return;
+        }
+
+        // 5. Confirm Password Validation
+
+        if (password !== confirmPassword) {
+
+            message.innerText =
+                "Password and Confirm Password do not match.";
+
+            return;
+        }
+
+        // 6. Connect to Flask Registration API
+
+        registerBtn.disabled = true;
+        registerBtn.innerText = "Creating Account...";
+
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:5000/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: fullname,
+                        email: email,
+                        mobile: mobile,
+                        password: password
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            // Check API response
+
+            if (!response.ok) {
+
+                message.innerText =
+                    result.message || "Registration failed. Please try again.";
+
+                return;
+            }
+
+            // 7. Registration Successful
+
+            message.style.color = "green";
+
+            message.innerText =
+                "Registration successful! Redirecting to login...";
+
+            alert("Welcome to BidZone, " + fullname + "!");
+
+            // 8. Redirect to Login Page
+
+            window.location.href = "login.html";
+
+        } catch (error) {
+
+            message.innerText =
+                "Unable to connect to server. Please try again.";
+
+        } finally {
+
+            registerBtn.disabled = false;
+            registerBtn.innerText = "Create Account";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
